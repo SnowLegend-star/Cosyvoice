@@ -1,0 +1,72 @@
+text.cc: festival_Text_init
+open voice lang map failed
+[03/23/2026-17:27:08] [TRT] [I] Loaded engine size: 1270 MiB
+[03/23/2026-17:27:09] [TRT] [I] [MS] Running engine with multi stream info
+[03/23/2026-17:27:09] [TRT] [I] [MS] Number of aux streams is 1
+[03/23/2026-17:27:09] [TRT] [I] [MS] Number of total worker streams is 2
+[03/23/2026-17:27:09] [TRT] [I] [MS] The main stream provided by execute/enqueue calls is the first worker stream
+[03/23/2026-17:27:09] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +3552, now: CPU 0, GPU 4815 (MiB)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+Warmup 5 requests...
+
+========================================================================
+Start stress level: concurrency=1, requests=100
+Concurrency=1 done.
+Requests: success=100/100, failed=0, wall_time=140.3340s, qps=0.7126, audio_throughput=8.1118x
+Chunks generated: 100
+Latency(s): p50=1.3984, p95=1.6062, mean=1.4033
+lock_wait_ms: {'p50': 0.0, 'p95': 0.0, 'mean': 0.0, 'max': 0.0, 'min': 0.0}
+first_chunk_wait_ms: {'p50': 37.826829589903355, 'p95': 42.825578060001135, 'mean': 38.91481913626194, 'max': 47.470515593886375, 'min': 35.85655242204666}
+next_chunk_ms: {'p50': 0.0, 'p95': 0.0, 'mean': 0.0, 'max': 0.0, 'min': 0.0}
+
+========================================================================
+Start stress level: concurrency=2, requests=100
+Concurrency=2 done.
+Requests: success=100/100, failed=0, wall_time=86.1013s, qps=1.1614, audio_throughput=13.2490x
+Chunks generated: 100
+Latency(s): p50=1.7180, p95=2.0063, mean=1.7147
+lock_wait_ms: {'p50': 0.0, 'p95': 0.0, 'mean': 0.0, 'max': 0.0, 'min': 0.0}
+first_chunk_wait_ms: {'p50': 47.97069355845451, 'p95': 62.49745870009065, 'mean': 52.7772449888289, 'max': 505.97146712243557, 'min': 33.74433517456055}
+next_chunk_ms: {'p50': 0.0, 'p95': 0.0, 'mean': 0.0, 'max': 0.0, 'min': 0.0}
+
+========================================================================
+Start stress level: concurrency=4, requests=100
+Concurrency=4 done.
+Requests: success=100/100, failed=0, wall_time=63.5852s, qps=1.5727, audio_throughput=18.0337x
+Chunks generated: 100
+Latency(s): p50=2.4937, p95=2.9517, mean=2.5098
+lock_wait_ms: {'p50': 0.0, 'p95': 0.0, 'mean': 0.0, 'max': 0.0, 'min': 0.0}
+first_chunk_wait_ms: {'p50': 51.814330741763115, 'p95': 59.620875027030706, 'mean': 50.58706117793918, 'max': 72.57060892879963, 'min': 32.840536907315254}
+next_chunk_ms: {'p50': 0.0, 'p95': 0.0, 'mean': 0.0, 'max': 0.0, 'min': 0.0}
+
+========================================================================
+Start stress level: concurrency=8, requests=100
+Concurrency=8 done.
+Requests: success=100/100, failed=0, wall_time=52.8776s, qps=1.8912, audio_throughput=21.5093x
+Chunks generated: 100
+Latency(s): p50=4.1147, p95=5.2403, mean=4.1411
+lock_wait_ms: {'p50': 0.0, 'p95': 0.0, 'mean': 0.0, 'max': 0.0, 'min': 0.0}
+first_chunk_wait_ms: {'p50': 55.03549985587597, 'p95': 86.56348865479228, 'mean': 58.220724780112505, 'max': 105.38542084395885, 'min': 35.019269213080406}
+next_chunk_ms: {'p50': 0.0, 'p95': 0.0, 'mean': 0.0, 'max': 0.0, 'min': 0.0}
+
+========================================================================
+Start stress level: concurrency=16, requests=100
+Concurrency=16 done.
+Requests: success=100/100, failed=0, wall_time=50.0031s, qps=1.9999, audio_throughput=22.8842x
+Chunks generated: 100
+Latency(s): p50=7.6045, p95=9.8191, mean=7.6984
+lock_wait_ms: {'p50': 0.0, 'p95': 0.0, 'mean': 0.0, 'max': 0.0, 'min': 0.0}
+first_chunk_wait_ms: {'p50': 59.165059588849545, 'p95': 160.87570814415804, 'mean': 72.48244568705559, 'max': 215.96620976924896, 'min': 40.07331654429436}
+next_chunk_ms: {'p50': 0.0, 'p95': 0.0, 'mean': 0.0, 'max': 0.0, 'min': 0.0}
+
+========================================================================
+Saturation summary (higher qps is better):
+concurrency=1   success=100  failed=0    qps=0.7126 audio_x=8.1118
+concurrency=2   success=100  failed=0    qps=1.1614 audio_x=13.2490
+concurrency=4   success=100  failed=0    qps=1.5727 audio_x=18.0337
+concurrency=8   success=100  failed=0    qps=1.8912 audio_x=21.5093
+concurrency=16  success=100  failed=0    qps=1.9999 audio_x=22.8842
+
+Saved summary to test_concurrency_after_async_summary.json

@@ -1,0 +1,156 @@
+INFO 01-27 17:52:07 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-27 17:52:22 [model.py:547] Resolved architecture: Qwen2ForCausalLM
+INFO 01-27 17:52:22 [model.py:1510] Using max model len 32768
+WARNING 01-27 17:52:22 [arg_utils.py:1554] --enable-prompt-embeds and --enable-prefix-caching are not supported together in V1. Prefix caching has been disabled.
+INFO 01-27 17:52:22 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=2048.
+WARNING 01-27 17:52:22 [__init__.py:3036] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+INFO 01-27 17:52:25 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:30 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:30 [core.py:77] Initializing a V1 LLM engine (v0.11.0) with config: model='pretrained_models/Fun-CosyVoice3-0.5B/vllm', speculative_config=None, tokenizer='pretrained_models/Fun-CosyVoice3-0.5B/vllm', skip_tokenizer_init=True, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=pretrained_models/Fun-CosyVoice3-0.5B/vllm, enable_prefix_caching=False, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":256,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:30 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m WARNING 01-27 17:52:31 [topk_topp_sampler.py:66] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:31 [gpu_model_runner.py:2602] Starting to load model pretrained_models/Fun-CosyVoice3-0.5B/vllm...
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:31 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:31 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:31 [default_loader.py:267] Loading weights took 0.15 seconds
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:32 [gpu_model_runner.py:2653] Model loading took 0.6953 GiB and 0.310410 seconds
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:35 [backends.py:548] Using cache directory: /home/aitogether/.cache/vllm/torch_compile_cache/46cade366c/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:35 [backends.py:559] Dynamo bytecode transform time: 3.53 s
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:37 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 1.030 s
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:37 [monitor.py:34] torch.compile takes 3.53 s in total
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:38 [gpu_worker.py:298] Available KV cache memory: 3.92 GiB
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:38 [kv_cache_utils.py:1087] GPU KV cache size: 342,528 tokens
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:38 [kv_cache_utils.py:1091] Maximum concurrency for 32,768 tokens per request: 10.45x
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:40 [gpu_model_runner.py:3480] Graph capturing finished in 2 secs, took 1.30 GiB
+[1;36m(EngineCore_DP0 pid=1776773)[0;0m INFO 01-27 17:52:40 [core.py:210] init engine (profile, create kv cache, warmup model) took 8.08 seconds
+INFO 01-27 17:52:40 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 21408
+text.cc: festival_Text_init
+open voice lang map failed
+[01/27/2026-17:52:41] [TRT] [I] Loaded engine size: 1270 MiB
+[01/27/2026-17:52:41] [TRT] [I] [MS] Running engine with multi stream info
+[01/27/2026-17:52:41] [TRT] [I] [MS] Number of aux streams is 1
+[01/27/2026-17:52:41] [TRT] [I] [MS] Number of total worker streams is 2
+[01/27/2026-17:52:41] [TRT] [I] [MS] The main stream provided by execute/enqueue calls is the first worker stream
+[01/27/2026-17:52:41] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +3552, now: CPU 0, GPU 4815 (MiB)
+WARNING 01-27 17:52:42 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:52:44 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:52:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:52:47 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:52:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:52:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:52:52 [loggers.py:127] Engine 000: Avg prompt throughput: 80.9 tokens/s, Avg generation throughput: 166.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:52:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:52:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:52:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:52:58 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:52:59 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:01 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:03 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:53:03 [loggers.py:127] Engine 000: Avg prompt throughput: 89.8 tokens/s, Avg generation throughput: 162.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:53:04 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:06 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:08 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:09 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:11 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:12 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:53:13 [loggers.py:127] Engine 000: Avg prompt throughput: 112.7 tokens/s, Avg generation throughput: 180.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:53:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:17 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:19 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:21 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:23 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:53:23 [loggers.py:127] Engine 000: Avg prompt throughput: 79.4 tokens/s, Avg generation throughput: 185.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:53:24 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:26 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:27 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:33 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:53:33 [loggers.py:127] Engine 000: Avg prompt throughput: 112.7 tokens/s, Avg generation throughput: 181.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:53:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:38 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:39 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:41 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:43 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:53:43 [loggers.py:127] Engine 000: Avg prompt throughput: 96.6 tokens/s, Avg generation throughput: 185.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:53:44 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:46 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:48 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:51 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:53 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:53:53 [loggers.py:127] Engine 000: Avg prompt throughput: 96.6 tokens/s, Avg generation throughput: 189.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:53:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:56 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:53:58 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:00 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:01 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:03 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:54:03 [loggers.py:127] Engine 000: Avg prompt throughput: 80.3 tokens/s, Avg generation throughput: 180.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:54:04 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:06 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:08 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:09 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:11 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:54:13 [loggers.py:127] Engine 000: Avg prompt throughput: 112.7 tokens/s, Avg generation throughput: 180.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:54:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:17 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:19 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:21 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:23 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:54:23 [loggers.py:127] Engine 000: Avg prompt throughput: 96.6 tokens/s, Avg generation throughput: 178.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:54:24 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:26 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:27 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:31 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:32 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:54:33 [loggers.py:127] Engine 000: Avg prompt throughput: 96.6 tokens/s, Avg generation throughput: 185.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:54:34 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:36 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:37 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:39 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:41 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:42 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:54:43 [loggers.py:127] Engine 000: Avg prompt throughput: 96.6 tokens/s, Avg generation throughput: 184.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:54:44 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:45 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:47 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:49 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:50 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:52 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:54:53 [loggers.py:127] Engine 000: Avg prompt throughput: 96.6 tokens/s, Avg generation throughput: 179.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:54:54 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:55 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:57 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:54:59 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:55:01 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:55:02 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:55:03 [loggers.py:127] Engine 000: Avg prompt throughput: 96.6 tokens/s, Avg generation throughput: 169.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:55:04 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:55:06 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:55:07 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:55:09 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:55:11 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:55:13 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:55:13 [loggers.py:127] Engine 000: Avg prompt throughput: 96.6 tokens/s, Avg generation throughput: 171.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:55:14 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:55:16 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:55:18 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:55:20 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:55:22 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:55:23 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+INFO 01-27 17:55:23 [loggers.py:127] Engine 000: Avg prompt throughput: 75.7 tokens/s, Avg generation throughput: 182.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+WARNING 01-27 17:55:25 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:55:27 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized
+WARNING 01-27 17:55:29 [preprocess.py:60] Using None for EOS token id because tokenizer is not initialized

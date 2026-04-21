@@ -1,0 +1,9 @@
+INFO 01-27 17:56:49 [__init__.py:216] Automatically detected platform cuda.
+text.cc: festival_Text_init
+open voice lang map failed
+[01/27/2026-17:57:04] [TRT] [I] Loaded engine size: 1270 MiB
+[01/27/2026-17:57:05] [TRT] [I] [MS] Running engine with multi stream info
+[01/27/2026-17:57:05] [TRT] [I] [MS] Number of aux streams is 1
+[01/27/2026-17:57:05] [TRT] [I] [MS] Number of total worker streams is 2
+[01/27/2026-17:57:05] [TRT] [I] [MS] The main stream provided by execute/enqueue calls is the first worker stream
+[01/27/2026-17:57:05] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +3552, now: CPU 0, GPU 4815 (MiB)

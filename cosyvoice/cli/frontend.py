@@ -23,7 +23,7 @@ import torchaudio.compliance.kaldi as kaldi
 import os
 import re
 import inflect
-from cosyvoice.utils.file_utils import logging, load_wav
+from cosyvoice.utils.file_utils import logging, load_wav, resolve_pretrained_path
 from cosyvoice.utils.frontend_utils import contains_chinese, replace_blank, replace_corner_mark, remove_bracket, spell_out_number, split_paragraph, is_only_punctuation
 
 
@@ -56,8 +56,8 @@ class CosyVoiceFrontEnd:
         try:
             import ttsfrd
             self.frd = ttsfrd.TtsFrontendEngine()
-            ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
-            assert self.frd.initialize('{}/../../pretrained_models/CosyVoice-ttsfrd/resource'.format(ROOT_DIR)) is True, \
+            frd_resource_dir = resolve_pretrained_path('pretrained_models/CosyVoice-ttsfrd/resource')
+            assert self.frd.initialize(frd_resource_dir) is True, \
                 'failed to initialize ttsfrd resource'
             self.frd.set_lang_type('pinyinvg')
             self.text_frontend = 'ttsfrd'
@@ -166,7 +166,9 @@ class CosyVoiceFrontEnd:
         return model_input
 
     def frontend_zero_shot(self, tts_text, prompt_text, prompt_wav, resample_rate, zero_shot_spk_id):
+        '''把输入的文本转化为token_id,同时提取Mel的信息'''
         tts_text_token, tts_text_token_len = self._extract_text_token(tts_text)
+        # 是否提供特定说话人 ID
         if zero_shot_spk_id == '':
             prompt_text_token, prompt_text_token_len = self._extract_text_token(prompt_text)
             speech_feat, speech_feat_len = self._extract_speech_feat(prompt_wav)
@@ -183,6 +185,7 @@ class CosyVoiceFrontEnd:
                            'prompt_speech_feat': speech_feat, 'prompt_speech_feat_len': speech_feat_len,
                            'llm_embedding': embedding, 'flow_embedding': embedding}
         else:
+            # 指定了 ID，直接从预存信息中拿
             model_input = {**self.spk2info[zero_shot_spk_id]}
         model_input['text'] = tts_text_token
         model_input['text_len'] = tts_text_token_len

@@ -24,6 +24,34 @@ logging.basicConfig(level=logging.DEBUG,
                     format='%(asctime)s %(levelname)s %(message)s')
 
 
+def resolve_pretrained_path(path):
+    """Resolve relocated pretrained assets via environment-configured model roots."""
+    resolved_path = os.path.expandvars(os.path.expanduser(path))
+    if os.path.exists(resolved_path):
+        return os.path.abspath(resolved_path)
+
+    model_root = os.environ.get('COSYVOICE_PRETRAINED_MODELS_DIR') or os.environ.get('COSYVOICE_MODEL_DIR')
+    if not model_root:
+        return resolved_path
+
+    model_root = os.path.abspath(os.path.expandvars(os.path.expanduser(model_root)))
+    normalized_path = os.path.normpath(resolved_path)
+    candidates = []
+    pretrained_prefix = 'pretrained_models'
+    if normalized_path == pretrained_prefix:
+        candidates.append(model_root)
+    elif normalized_path.startswith(pretrained_prefix + os.sep):
+        rel_path = os.path.relpath(normalized_path, pretrained_prefix)
+        candidates.append(os.path.join(model_root, rel_path))
+    candidates.append(os.path.join(model_root, os.path.basename(normalized_path)))
+
+    for candidate in candidates:
+        candidate = os.path.abspath(candidate)
+        if os.path.exists(candidate):
+            return candidate
+    return resolved_path
+
+
 def read_lists(list_file):
     lists = []
     with open(list_file, 'r', encoding='utf8') as fin:
@@ -90,29 +118,127 @@ def convert_onnx_to_trt(trt_model, trt_kwargs, onnx_model, fp16):
 
 # NOTE do not support bistream inference as only speech token embedding/head is kept
 def export_cosyvoice2_vllm(model, model_path, device):
+    """
+    导出 CosyVoice2 模型以适配 vLLM 推理框架。
+    由于 vLLM 主要针对标准的 CausalLM 结构，这里需要对 CosyVoice 的模型结构进行一些适配性修改，
+    主要是将语音 token 的 embedding 和 decoder 映射到标准 LLM 的 input/output 层。
+    注意:此导出不支持双流(bistream)推理，因为只保留了语音 token 的相关层。
+    """
     if os.path.exists(model_path):
         return
 
     dtype = torch.bfloat16
     # lm_head
+    # 检查 LLM Decoder 是否使用 bias
     use_bias = True if model.llm_decoder.bias is not None else False
+    # 将 CosyVoice 自定义的 llm_decoder (输出层) 赋值给 Qwen2 模型的 lm_head
+    # 这样 vLLM 就可以直接识别并使用这个输出层
     model.llm.model.lm_head = model.llm_decoder
+    
     # embed_tokens
+    # 保存原始的文本 embedding 层，以便最后恢复
+    embed_tokens = model.llm.model.model.embed_tokens
+    # 将 Qwen2 的输入 embedding 层替换为 CosyVoice 的 speech_embedding
+    # 这样 vLLM 处理输入 token 时，使用的是语音 token 的向量表示
+    model.llm.model.set_input_embeddings(model.speech_embedding)
+    
+    # 移动模型到指定设备并转换精度
+    model.llm.model.to(device)
+    model.llm.model.to(dtype)
+    
+    # 备份原始配置，因为下面要修改 config
+    tmp_vocab_size = model.llm.model.config.vocab_size
+    tmp_tie_embedding = model.llm.model.config.tie_word_embeddings
+    
+    # 删除生成配置中的特殊 token ID，避免 vLLM 自动处理这些逻辑
+    del model.llm.model.generation_config.eos_token_id
+    del model.llm.model.config.bos_token_id
+    del model.llm.model.config.eos_token_id
+    
+    # 修改配置以匹配语音 token 的词表大小
+    model.llm.model.config.vocab_size = model.speech_embedding.num_embeddings
+    model.llm.model.config.tie_word_embeddings = False # 输入输出 embedding 不共享
+    model.llm.model.config.use_bias = use_bias
+    
+    # 保存修改后的模型和配置到指定路径,放到磁盘上
+    model.llm.model.save_pretrained(model_path)
+    
+    # 关键步骤:修改 config.json 中的架构名称
+    # 将 Qwen2ForCausalLM 替换为 CosyVoice2ForCausalLM
+    # 这样 vLLM 在加载时会寻找注册为 CosyVoice2ForCausalLM 的自定义模型类(在 vllm/cosyvoice2.py 中定义)
+    if use_bias is True:
+        os.system('sed -i s@Qwen2ForCausalLM@CosyVoice2ForCausalLM@g {}/config.json'.format(os.path.abspath(model_path)))
+    
+    # 恢复内存中模型的原始配置，避免副作用影响后续可能的非 vLLM 推理
+    model.llm.model.config.vocab_size = tmp_vocab_size
+    model.llm.model.config.tie_word_embeddings = tmp_tie_embedding
+    model.llm.model.set_input_embeddings(embed_tokens)
+
+
+# NOTE do not support bistream inference as only speech token embedding/head is kept
+def export_cosyvoice2_sglang(model, model_path, device):
+    """Export CosyVoice LLM checkpoint for SGLang runtime."""
+    def _copy_tokenizer_artifacts(src_tokenizer_dir, dst_model_dir):
+        if src_tokenizer_dir is None or (not os.path.isdir(src_tokenizer_dir)):
+            return
+        import shutil
+        tokenizer_files = [
+            'tokenizer.json',
+            'tokenizer_config.json',
+            'special_tokens_map.json',
+            'tokenizer.model',
+            'vocab.json',
+            'merges.txt',
+            'added_tokens.json',
+            'vocab.txt',
+        ]
+        for filename in tokenizer_files:
+            src = os.path.join(src_tokenizer_dir, filename)
+            dst = os.path.join(dst_model_dir, filename)
+            if os.path.exists(src) and (not os.path.exists(dst)):
+                shutil.copy2(src, dst)
+
+    src_tokenizer_dir = getattr(model.llm.model.config, '_name_or_path', None)
+    if os.path.exists(model_path):
+        _copy_tokenizer_artifacts(src_tokenizer_dir, model_path)
+        return
+
+    dtype = torch.bfloat16
+    use_bias = model.llm_decoder.bias is not None
+    model.llm.model.lm_head = model.llm_decoder
+
     embed_tokens = model.llm.model.model.embed_tokens
     model.llm.model.set_input_embeddings(model.speech_embedding)
     model.llm.model.to(device)
     model.llm.model.to(dtype)
+
     tmp_vocab_size = model.llm.model.config.vocab_size
     tmp_tie_embedding = model.llm.model.config.tie_word_embeddings
-    del model.llm.model.generation_config.eos_token_id
-    del model.llm.model.config.bos_token_id
-    del model.llm.model.config.eos_token_id
+    tmp_use_bias = getattr(model.llm.model.config, 'use_bias', None)
+    tmp_architectures = list(getattr(model.llm.model.config, 'architectures', ['Qwen2ForCausalLM']))
+
+    # Keep config consistent with CosyVoice speech token space.
+    if hasattr(model.llm.model.generation_config, 'eos_token_id'):
+        del model.llm.model.generation_config.eos_token_id
+    if hasattr(model.llm.model.config, 'bos_token_id'):
+        del model.llm.model.config.bos_token_id
+    if hasattr(model.llm.model.config, 'eos_token_id'):
+        del model.llm.model.config.eos_token_id
     model.llm.model.config.vocab_size = model.speech_embedding.num_embeddings
     model.llm.model.config.tie_word_embeddings = False
     model.llm.model.config.use_bias = use_bias
+    model.llm.model.config.architectures = ['CosyVoice2ForCausalLM']
     model.llm.model.save_pretrained(model_path)
-    if use_bias is True:
-        os.system('sed -i s@Qwen2ForCausalLM@CosyVoice2ForCausalLM@g {}/config.json'.format(os.path.abspath(model_path)))
+
+    # Best-effort copy tokenizer artifacts for engines that require tokenizer init.
+    _copy_tokenizer_artifacts(src_tokenizer_dir, model_path)
+
+    # Use a custom architecture name so SGLang can map it via external ModelRegistry.
+    os.system('sed -i s@Qwen2ForCausalLM@CosyVoice2ForCausalLM@g {}/config.json'.format(os.path.abspath(model_path)))
+
     model.llm.model.config.vocab_size = tmp_vocab_size
     model.llm.model.config.tie_word_embeddings = tmp_tie_embedding
+    if tmp_use_bias is not None:
+        model.llm.model.config.use_bias = tmp_use_bias
+    model.llm.model.config.architectures = tmp_architectures
     model.llm.model.set_input_embeddings(embed_tokens)

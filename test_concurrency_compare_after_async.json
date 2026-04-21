@@ -1,0 +1,62 @@
+[
+  {
+    "concurrency": 1,
+    "qps_before": 0.7446,
+    "qps_after": 0.7125858047506283,
+    "audio_before": 8.4763,
+    "audio_after": 8.11179176695925,
+    "lock_wait_mean_before_ms": 0.181633,
+    "lock_wait_mean_after_ms": 0.0,
+    "first_chunk_wait_mean_after_ms": 38.91481913626194,
+    "qps_change_pct": -4.299515880925564,
+    "audio_change_pct": -4.300322464291617
+  },
+  {
+    "concurrency": 2,
+    "qps_before": 1.2243,
+    "qps_after": 1.1614223133141746,
+    "audio_before": 14.1264,
+    "audio_after": 13.249041181362772,
+    "lock_wait_mean_before_ms": 18.797263,
+    "lock_wait_mean_after_ms": 0.0,
+    "first_chunk_wait_mean_after_ms": 52.7772449888289,
+    "qps_change_pct": -5.135807129447468,
+    "audio_change_pct": -6.210774285290155
+  },
+  {
+    "concurrency": 4,
+    "qps_before": 1.5726,
+    "qps_after": 1.5726920955696782,
+    "audio_before": 17.9634,
+    "audio_after": 18.033745721478383,
+    "lock_wait_mean_before_ms": 538.815311,
+    "lock_wait_mean_after_ms": 0.0,
+    "first_chunk_wait_mean_after_ms": 50.58706117793918,
+    "qps_change_pct": 0.005856261584513689,
+    "audio_change_pct": 0.3916058289543223
+  },
+  {
+    "concurrency": 8,
+    "qps_before": 1.9064,
+    "qps_after": 1.891160191528608,
+    "audio_before": 22.0564,
+    "audio_after": 21.509299554369782,
+    "lock_wait_mean_before_ms": 1146.602624,
+    "lock_wait_mean_after_ms": 0.0,
+    "first_chunk_wait_mean_after_ms": 58.220724780112505,
+    "qps_change_pct": -0.7994024586336579,
+    "audio_change_pct": -2.480461206861584
+  },
+  {
+    "concurrency": 16,
+    "qps_before": 2.1451,
+    "qps_after": 1.9998753383977064,
+    "audio_before": 24.2963,
+    "audio_after": 22.884173522217278,
+    "lock_wait_mean_before_ms": 1359.804116,
+    "lock_wait_mean_after_ms": 0.0,
+    "first_chunk_wait_mean_after_ms": 72.48244568705559,
+    "qps_change_pct": -6.770064873539394,
+    "audio_change_pct": -5.812105043906768
+  }
+]

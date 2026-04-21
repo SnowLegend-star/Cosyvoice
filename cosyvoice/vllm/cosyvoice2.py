@@ -27,6 +27,7 @@ from typing import Optional
 from packaging.version import parse as vparse
 import vllm
 
+# 这里我下载的就是vllm-0.11.0
 # vLLM-0.11.0+ only support V1 engine
 VLLM_V1_ENGINE_ONLY: bool = vparse(vllm.__version__) >= vparse("0.11.0")
 if VLLM_V1_ENGINE_ONLY:
@@ -36,6 +37,7 @@ from vllm.model_executor.models.qwen2 import *
 
 
 class CosyVoice2ForCausalLM(nn.Module, SupportsLoRA, SupportsPP):
+    # 经典把这几个东西拼起来
     packed_modules_mapping = {
         "qkv_proj": [
             "q_proj",
@@ -58,9 +60,10 @@ class CosyVoice2ForCausalLM(nn.Module, SupportsLoRA, SupportsPP):
         self.lora_config = lora_config
 
         self.quant_config = quant_config
+        # 核心：直接实例化 Qwen2Model
         self.model = Qwen2Model(vllm_config=vllm_config,
                                 prefix=maybe_prefix(prefix, "model"))
-
+        # 处理输出层 (LM Head)
         if get_pp_group().is_last_rank:
             if config.tie_word_embeddings:
                 self.lm_head = self.model.embed_tokens
@@ -89,6 +92,7 @@ class CosyVoice2ForCausalLM(nn.Module, SupportsLoRA, SupportsPP):
         intermediate_tensors: Optional[IntermediateTensors] = None,
         inputs_embeds: Optional[torch.Tensor] = None,
     ) -> Union[torch.Tensor, IntermediateTensors]:
+        '''这里只返回 hidden_states(隐藏层特征)，还没有变成概率'''
         hidden_states = self.model(input_ids, positions, intermediate_tensors,
                                    inputs_embeds)
         return hidden_states
